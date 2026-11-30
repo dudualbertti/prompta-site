@@ -337,7 +337,7 @@ const CHECKOUT = {
   pack: '',  // link de checkout do Pack 100 Prompts PRO (se for vender avulso)
   bib: ''    // link da Biblioteca completa, quando existir
 };
-const LEAD_ENDPOINT = ''; // URL do formulário do seu e-mail marketing (Brevo, MailerLite etc.)
+const LEAD_ENDPOINT = 'https://formspree.io/f/xdegryeq'; // cole aqui o endereço do Formspree, ex.: 'https://formspree.io/f/abcdwxyz'
 /* ========================== */
 
 const $ = (s) => document.querySelector(s);
@@ -434,9 +434,9 @@ $('#leadForm').addEventListener('submit', async (e)=>{
   e.preventDefault();
   const nome = $('#lnome').value.trim(), email = $('#lemail').value.trim(), msg = $('#lmsg');
   if (!nome || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.textContent = 'Preencha seu nome e um e-mail válido.'; return; }
-  if (!LEAD_ENDPOINT){ msg.textContent = 'Formulário ainda não conectado ao e-mail marketing. Configure LEAD_ENDPOINT no código.'; return; }
+  if (!LEAD_ENDPOINT){ msg.textContent = 'Cadastro indisponível no momento. Tente novamente mais tarde.'; console.warn('Prompta: configure LEAD_ENDPOINT no código para ativar o formulário.'); return; }
   try {
-    const r = await fetch(LEAD_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({nome, email})});
+    const r = await fetch(LEAD_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({nome, email})});
     msg.textContent = r.ok ? 'Cadastro feito! Sua oferta especial chega no seu e-mail.' : 'Não foi possível enviar agora. Tente de novo em instantes.';
     if (r.ok) e.target.reset();
   } catch(err){ msg.textContent = 'Não foi possível enviar agora. Tente de novo em instantes.'; }
