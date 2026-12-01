@@ -397,8 +397,8 @@ const C = {
   pa:{bg:'#e9e6de', fg:'#0b0b0c', tag:'#0b0b0c', tagfg:'#fff'}
 };
 const PRODS = [
-  {cat:'Vendas', c:'dark', title:'Claude que Vende', desc:'O ponto de partida: configure o Claude na empresa e crie posts, mensagens e anúncios que vendem.', meta:'19 páginas · 20 prompts', price:'R$ 27', buy:'cqv', live:true},
-  {cat:'Vendas', c:'or', title:'Pack 100 Prompts PRO', desc:'100 prompts prontos para cada etapa da venda, do primeiro post à recompra.', meta:'10 categorias · 100 prompts', price:'R$ 37', buy:'pack', live:true},
+  {cat:'Vendas', c:'dark', title:'Claude que Vende', desc:'O ponto de partida: configure o Claude na empresa e crie posts, mensagens e anúncios que vendem.', meta:'19 páginas · 20 prompts', price:'R$ 27', url:'https://pay.kiwify.com.br/6RT7Yxl', live:true},
+  {cat:'Vendas', c:'or', title:'Pack 100 Prompts PRO', desc:'100 prompts prontos para cada etapa da venda, do primeiro post à recompra.', meta:'10 categorias · 100 prompts', price:'R$ 37', url:'https://pay.kiwify.com.br/r9XYRUD', live:true},
   {cat:'Curso', c:'gr', title:'Curso de Claude do zero', desc:'Do primeiro prompt à automação: Projetos, arquivos, pesquisa e os recursos que mais economizam tempo.', meta:'Aulas + guia em PDF'},
   {cat:'Sites', c:'pa', title:'Seu site em 1 dia com IA', desc:'Textos, layout e publicação do site ou da landing page da sua empresa, com prompts para cada seção.', meta:'Passo a passo + prompts'},
   {cat:'Aplicativos', c:'dark', title:'Apps sem programar', desc:'Calculadoras, agendas, catálogos e ferramentas internas criadas conversando com o Claude.', meta:'Passo a passo + prompts'},
@@ -414,7 +414,7 @@ function renderProds(){
   $('#prods').innerHTML = PRODS.filter((p)=>cat==='Todos'||p.cat===cat).map((p)=>{
     const k = C[p.c];
     const badge = p.live ? 'Disponível' : 'Em breve';
-    const href = p.live ? (CHECKOUT[p.buy] || '#') : '#gratis';
+    const href = p.live ? p.url : '#gratis';
     return `<article class="pd"><div class="pd-cover" style="background:${k.bg};color:${k.fg}"><small style="background:${k.tag};color:${k.tagfg}">${badge}</small><h3>${esc(p.title)}</h3></div><div class="pd-body"><p>${esc(p.desc)}</p><span class="pd-meta">${esc(p.cat)} · ${esc(p.meta)}</span><div class="pd-foot"><span class="price">${p.live ? esc(p.price) : 'Em breve'}</span><a class="btn" href="${esc(href)}">${p.live ? 'Comprar' : 'Avise-me'}</a></div></div></article>`;
   }).join('');
 }
