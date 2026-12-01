@@ -162,8 +162,26 @@ footer a{color:#e6e4de}
 @media(max-width:700px){.sticky.on{display:flex}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '29563265496603489');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=29563265496603489&ev=PageView&noscript=1"
+/></noscript>
+
 
 <nav>
 <div class="wrap">
@@ -438,7 +456,7 @@ $('#leadForm').addEventListener('submit', async (e)=>{
   try {
     const r = await fetch(LEAD_ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({nome, email})});
     msg.textContent = r.ok ? 'Cadastro feito! Sua oferta especial chega no seu e-mail.' : 'Não foi possível enviar agora. Tente de novo em instantes.';
-    if (r.ok) e.target.reset();
+    if (r.ok){ e.target.reset(); try{ if(window.fbq) fbq('track','Lead'); }catch(_){} }
   } catch(err){ msg.textContent = 'Não foi possível enviar agora. Tente de novo em instantes.'; }
 });
 }
